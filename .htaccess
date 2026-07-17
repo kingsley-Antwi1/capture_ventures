@@ -1,0 +1,28 @@
+# ============================================================
+# CAPTURE VENTURES - SECURITY & URL SETTINGS
+# ============================================================
+
+# 0. CUSTOM ERROR PAGES
+ErrorDocument 404 /capture_ventures/404.php
+
+# 1. PREVENT DIRECTORY BROWSING
+# If someone goes to a folder, don't show them the file list
+Options -Indexes
+
+# 2. PROTECT SENSITIVE FOLDERS
+# Block direct browser access to the core folder
+RewriteEngine On
+RewriteRule ^core/ - [F,L]
+RewriteRule ^includes/ - [F,L]
+
+# 3. CLEAN URLs (Optional but Recommended)
+# This allows you to use 'dashboard' instead of 'dashboard.php'
+# RewriteCond %{REQUEST_FILENAME} !-d
+# RewriteCond %{REQUEST_FILENAME}\.php -f
+# RewriteRule ^([^\.]+)$ $1.php [NC,L]
+
+# 4. PREVENT ACCESS TO CONFIG FILES
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
